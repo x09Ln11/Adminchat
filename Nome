@@ -1,0 +1,69 @@
+-- Emo Mod (Noclip & Invisibility)
+local Player = game.Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local noclip = false
+local invisible = false
+
+-- Notification system
+local function notify(title, text)
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = title,
+        Text = text,
+        Duration = 3,
+        Button1 = "Okay"
+    })
+end
+
+notify("Emo Mod", "Script Loaded! Commands are ready.")
+
+-- NOCLIP LOGIC
+RunService.Stepped:Connect(function()
+    if noclip and Player.Character then
+        for _, part in pairs(Player.Character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    end
+end)
+
+-- CHAT COMMANDS
+Player.Chatted:Connect(function(msg)
+    local cmd = msg:lower()
+
+    -- Noclip Commands
+    if cmd == ";noclip" then
+        noclip = true
+        notify("Emo Mod", "Noclip: ENABLED")
+        
+    elseif cmd == ";unnoclip" or cmd == ";clip" then
+        noclip = false
+        notify("Emo Mod", "Noclip: DISABLED")
+
+    -- Invisibility Commands
+    elseif cmd == ";invisible" then
+        invisible = true
+        if Player.Character then
+            for _, part in pairs(Player.Character:GetDescendants()) do
+                if part:IsA("BasePart") or part:IsA("Decal") then
+                    part.Transparency = 1
+                end
+            end
+        end
+        notify("Emo Mod", "Invisibility: ENABLED")
+
+    elseif cmd == ";uninvisible" then
+        invisible = false
+        if Player.Character then
+            for _, part in pairs(Player.Character:GetDescendants()) do
+                if part:IsA("BasePart") or part:IsA("Decal") then
+                    if part.Name ~= "HumanoidRootPart" then
+                        part.Transparency = 0
+                    end
+                end
+            end
+        end
+        notify("Emo Mod", "Invisibility: DISABLED")
+    end
+end)
+
